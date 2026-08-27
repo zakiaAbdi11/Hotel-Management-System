@@ -1,0 +1,14 @@
+import mongoose from "mongoose";
+
+const staffSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    phone: { type: String, required: true },
+    role: { type: String, required: true }, // Tusaale: Receptionist, Manager, iwm.
+    salary: { type: Number, required: true },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model("Staff", staffSchema);
